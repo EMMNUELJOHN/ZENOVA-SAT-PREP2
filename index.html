@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenova SAT Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root {
+  --navy: #0a1628;
+  --deep: #0d1f3c;
+  --blue: #1a4080;
+  --accent: #1a6ecf;
+  --light-blue: #3b9eff;
+  --cyan: #00c8ff;
+  --white: #ffffff;
+  --off-white: #f4f7fc;
+  --text: #1a2b4a;
+  --muted: #5a7a9c;
+  --border: #d0dff0;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Sora',sans-serif; background:#fff; color:var(--text); }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background:rgba(255,255,255,0.97);
+  border-bottom:2px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 2rem; height:70px;
+  box-shadow:0 2px 20px rgba(26,64,128,0.08);
+}
+.nav-brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.nav-brand img { width:44px; height:44px; border-radius:50%; object-fit:cover; }
+.nav-brand span { font-size:1.15rem; font-weight:800; color:var(--navy); letter-spacing:-0.5px; }
+.nav-brand span em { color:var(--accent); font-style:normal; }
+.nav-links { display:flex; gap:0.2rem; align-items:center; flex-wrap:wrap; }
+.nav-links a {
+  padding:8px 14px; border-radius:8px; text-decoration:none;
+  font-size:0.82rem; font-weight:600; color:var(--text);
+  transition:all 0.2s; cursor:pointer;
+}
+.nav-links a:hover, .nav-links a.active {
+  background:var(--navy); color:#fff;
+}
+.nav-register {
+  background:linear-gradient(135deg,var(--accent),var(--light-blue)) !important;
+  color:#fff !important; border-radius:25px !important;
+}
+
+/* PAGES */
+.page { display:none; padding-top:70px; min-height:100vh; }
+.page.active { display:block; }
+
+/* HERO */
+.hero {
+  background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 50%,var(--deep) 100%);
+  padding:80px 2rem 60px;
+  text-align:center; position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 30% 50%, rgba(0,200,255,0.08) 0%, transparent 60%),
+             radial-gradient(ellipse at 80% 20%, rgba(59,158,255,0.1) 0%, transparent 50%);
+}
+.hero-stars {
+  position:absolute; inset:0;
+  background-image:radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 70%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,0.3) 0%, transparent 100%);
+}
+.hero-logo { width:90px; height:90px; border-radius:50%; margin:0 auto 1.5rem; display:block; border:3px solid rgba(255,255,255,0.2); }
+.hero h1 {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2.2rem,5vw,3.8rem); color:#fff;
+  line-height:1.1; position:relative;
+}
+.hero h1 span { color:var(--cyan); }
+.hero-sub { font-size:1.05rem; color:rgba(255,255,255,0.75); margin:1.2rem 0 2rem; max-width:560px; margin-left:auto; margin-right:auto; position:relative; }
+.hero-ctas { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; position:relative; }
+.btn-primary {
+  background:linear-gradient(135deg,var(--accent),var(--light-blue));
+  color:#fff; padding:14px 32px; border-radius:30px;
+  font-weight:700; font-size:0.95rem; cursor:pointer;
+  border:none; text-decoration:none; display:inline-block;
+  box-shadow:0 6px 25px rgba(26,110,207,0.4);
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(26,110,207,0.5); }
+.btn-outline {
+  background:transparent; color:#fff;
+  border:2px solid rgba(255,255,255,0.4);
+  padding:12px 28px; border-radius:30px;
+  font-weight:600; font-size:0.95rem; cursor:pointer;
+  transition:all 0.2s;
+}
+.btn-outline:hover { background:rgba(255,255,255,0.1); border-color:#fff; }
+
+/* MOTIVATION */
+.motivation-section {
+  background:var(--off-white); padding:60px 2rem;
+}
+.section-title {
+  text-align:center; font-family:'DM Serif Display',serif;
+  font-size:2rem; color:var(--navy); margin-bottom:2rem;
+}
+.quotes-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem; max-width:1000px; margin:0 auto;
+}
+.quote-card {
+  background:#fff; border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  padding:1.5rem; border-radius:12px;
+  box-shadow:0 4px 15px rgba(26,64,128,0.06);
+}
+.quote-card p { font-size:0.95rem; color:var(--text); line-height:1.7; font-style:italic; }
+.quote-card cite { display:block; margin-top:0.8rem; font-size:0.8rem; font-weight:700; color:var(--accent); font-style:normal; }
+
+/* ANNOUNCEMENT */
+.announcement-section { padding:60px 2rem; background:#fff; }
+.announce-card {
+  max-width:800px; margin:0 auto;
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  border-radius:20px; padding:3rem; text-align:center;
+  color:#fff; position:relative; overflow:hidden;
+}
+.announce-card::before {
+  content:'🚀'; position:absolute; font-size:8rem;
+  opacity:0.05; right:-20px; top:-20px;
+}
+.coming-soon-badge {
+  background:var(--cyan); color:var(--navy);
+  font-weight:800; font-size:0.75rem; letter-spacing:2px;
+  padding:6px 16px; border-radius:20px; display:inline-block;
+  margin-bottom:1rem; text-transform:uppercase;
+}
+.announce-card h2 { font-family:'DM Serif Display',serif; font-size:2rem; margin-bottom:0.5rem; }
+.announce-card p { opacity:0.85; margin-bottom:1.5rem; }
+.countdown-display { display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap; margin-top:1.5rem; }
+.countdown-unit { text-align:center; }
+.countdown-num {
+  font-size:2.5rem; font-weight:800; font-family:'JetBrains Mono',monospace;
+  background:rgba(255,255,255,0.15); border-radius:10px;
+  padding:10px 18px; display:block; min-width:70px;
+  border:1px solid rgba(255,255,255,0.2);
+}
+.countdown-label { font-size:0.7rem; opacity:0.7; margin-top:6px; letter-spacing:1px; text-transform:uppercase; }
+
+/* FEATURES GRID */
+.features-section { padding:70px 2rem; background:var(--off-white); }
+.features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; max-width:1100px; margin:0 auto; }
+.feature-card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:16px; padding:2rem; cursor:pointer;
+  transition:all 0.25s; text-align:center;
+}
+.feature-card:hover { transform:translateY(-5px); box-shadow:0 15px 40px rgba(26,64,128,0.1); border-color:var(--accent); }
+.feature-icon { font-size:2.5rem; margin-bottom:1rem; }
+.feature-card h3 { font-size:1rem; font-weight:700; color:var(--navy); margin-bottom:0.5rem; }
+.feature-card p { font-size:0.85rem; color:var(--muted); line-height:1.6; }
+
+/* SECTION CONTAINERS */
+.section-container { max-width:1100px; margin:0 auto; padding:60px 2rem; }
+
+/* FORMULA PAGE */
+.formula-tabs { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+.formula-tab {
+  padding:8px 18px; border-radius:20px; border:2px solid var(--border);
+  background:#fff; color:var(--text); font-weight:600; font-size:0.82rem;
+  cursor:pointer; transition:all 0.2s;
+}
+.formula-tab.active, .formula-tab:hover { background:var(--navy); color:#fff; border-color:var(--navy); }
+.formula-content { display:none; }
+.formula-content.active { display:block; }
+.formula-topic-title {
+  font-family:'DM Serif Display',serif;
+  font-size:1.5rem; color:var(--navy); margin-bottom:1.5rem;
+  padding-bottom:0.5rem; border-bottom:2px solid var(--border);
+}
+.formula-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.2rem; }
+.formula-card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:14px; padding:1.5rem;
+  box-shadow:0 3px 12px rgba(26,64,128,0.05);
+}
+.formula-card h4 { font-size:0.85rem; font-weight:700; color:var(--accent); margin-bottom:0.7rem; }
+.formula-eq {
+  font-family:'JetBrains Mono',monospace;
+  background:var(--off-white); border-radius:8px;
+  padding:10px 14px; font-size:0.9rem; color:var(--navy);
+  font-weight:600; margin-bottom:0.7rem;
+  border-left:3px solid var(--accent);
+}
+.formula-card p { font-size:0.8rem; color:var(--muted); line-height:1.6; }
+
+/* TIMETABLE */
+.timetable-builder { background:#fff; border:1px solid var(--border); border-radius:16px; padding:2rem; }
+.form-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin-bottom:1rem; }
+.form-group { display:flex; flex-direction:column; gap:6px; }
+.form-group label { font-size:0.82rem; font-weight:700; color:var(--navy); }
+.form-group input, .form-group select, .form-group textarea {
+  padding:10px 14px; border:2px solid var(--border); border-radius:10px;
+  font-family:'Sora',sans-serif; font-size:0.88rem; color:var(--text);
+  outline:none; transition:border 0.2s;
+}
+.form-group input:focus, .form-group select:focus { border-color:var(--accent); }
+.timetable-slots { margin-top:1.5rem; }
+.slot-item {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px; background:var(--off-white);
+  border-radius:10px; margin-bottom:0.7rem;
+  border:1px solid var(--border);
+}
+.slot-item span { font-size:0.85rem; font-weight:600; color:var(--navy); }
+.slot-time { color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:0.85rem; }
+.delete-btn { background:none; border:none; color:#e74c3c; cursor:pointer; font-size:1.1rem; }
+
+/* EXAM COUNTDOWN */
+.exam-setup { background:#fff; border:1px solid var(--border); border-radius:16px; padding:2rem; max-width:500px; margin:0 auto 2rem; }
+.exam-countdown-display {
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  border-radius:20px; padding:3rem 2rem; text-align:center; color:#fff;
+}
+.exam-countdown-display h2 { font-family:'DM Serif Display',serif; font-size:1.5rem; margin-bottom:0.5rem; }
+.exam-name-display { color:var(--cyan); font-size:1.1rem; font-weight:700; margin-bottom:1.5rem; }
+.exam-units { display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap; }
+
+/* STRATEGY */
+.strategy-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; }
+.strategy-card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:16px; padding:2rem;
+  box-shadow:0 4px 15px rgba(26,64,128,0.05);
+}
+.strategy-num {
+  width:40px; height:40px; border-radius:50%;
+  background:var(--navy); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:1.1rem; margin-bottom:1rem;
+}
+.strategy-card h3 { color:var(--navy); font-size:1rem; font-weight:700; margin-bottom:0.7rem; }
+.strategy-card p { color:var(--muted); font-size:0.87rem; line-height:1.7; }
+
+/* PROFILE */
+.profile-container { display:grid; grid-template-columns:280px 1fr; gap:2rem; }
+.profile-sidebar { background:linear-gradient(135deg,var(--navy),var(--blue)); border-radius:20px; padding:2rem; color:#fff; text-align:center; }
+.profile-avatar {
+  width:100px; height:100px; border-radius:50%;
+  background:rgba(255,255,255,0.15); border:3px solid rgba(255,255,255,0.3);
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.5rem; margin:0 auto 1rem;
+}
+.profile-sidebar h2 { font-family:'DM Serif Display',serif; font-size:1.4rem; }
+.profile-sidebar p { opacity:0.75; font-size:0.85rem; margin-top:0.3rem; }
+.profile-stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.5rem; }
+.stat-box { background:rgba(255,255,255,0.1); border-radius:12px; padding:12px; text-align:center; }
+.stat-box .num { font-size:1.5rem; font-weight:800; }
+.stat-box .lbl { font-size:0.7rem; opacity:0.7; text-transform:uppercase; letter-spacing:1px; }
+.profile-main { }
+.profile-section { background:#fff; border:1px solid var(--border); border-radius:16px; padding:1.5rem; margin-bottom:1.5rem; }
+.profile-section h3 { color:var(--navy); font-weight:700; margin-bottom:1rem; font-size:1rem; border-bottom:2px solid var(--border); padding-bottom:0.5rem; }
+
+/* BLOG / BRANDS */
+.brands-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+.brand-card {
+  border:1px solid var(--border); border-radius:16px;
+  overflow:hidden; transition:all 0.25s;
+  background:#fff;
+}
+.brand-card:hover { transform:translateY(-5px); box-shadow:0 15px 40px rgba(26,64,128,0.1); }
+.brand-header {
+  height:140px; display:flex; align-items:center; justify-content:center;
+  font-size:3rem;
+}
+.brand-body { padding:1.5rem; }
+.brand-body h3 { color:var(--navy); font-weight:700; margin-bottom:0.5rem; }
+.brand-body p { color:var(--muted); font-size:0.85rem; line-height:1.6; margin-bottom:1rem; }
+.brand-link {
+  display:inline-block; background:var(--navy); color:#fff;
+  padding:8px 20px; border-radius:20px; text-decoration:none;
+  font-size:0.82rem; font-weight:700; transition:background 0.2s;
+}
+.brand-link:hover { background:var(--accent); }
+.brand-soon {
+  background:var(--cyan); color:var(--navy);
+  font-size:0.75rem; font-weight:800; padding:4px 12px;
+  border-radius:12px; display:inline-block; margin-left:8px;
+}
+
+/* REGISTER */
+.register-container { max-width:600px; margin:0 auto; }
+.register-card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:20px; overflow:hidden;
+  box-shadow:0 10px 40px rgba(26,64,128,0.08);
+}
+.register-header {
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  padding:2.5rem; text-align:center; color:#fff;
+}
+.register-header h2 { font-family:'DM Serif Display',serif; font-size:1.8rem; margin-bottom:0.3rem; }
+.register-header p { opacity:0.8; font-size:0.9rem; }
+.register-form { padding:2rem; }
+.success-msg { display:none; text-align:center; padding:2rem; }
+.success-msg .check { font-size:3rem; }
+.success-msg h3 { color:var(--navy); margin:1rem 0 0.5rem; }
+.success-msg p { color:var(--muted); }
+
+/* PAGE HEADERS */
+.page-header {
+  background:linear-gradient(135deg,var(--navy),var(--deep));
+  padding:50px 2rem 40px; color:#fff;
+}
+.page-header h1 { font-family:'DM Serif Display',serif; font-size:2.2rem; }
+.page-header p { opacity:0.75; margin-top:0.5rem; }
+
+/* HAMBURGER */
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:5px; }
+.hamburger span { width:24px; height:2px; background:var(--navy); border-radius:2px; transition:all 0.3s; }
+.mobile-menu {
+  display:none; position:fixed; top:70px; left:0; right:0;
+  background:#fff; border-bottom:2px solid var(--border);
+  padding:1rem; z-index:999; flex-direction:column; gap:0.3rem;
+}
+.mobile-menu.open { display:flex; }
+.mobile-menu a {
+  padding:10px 16px; border-radius:8px; text-decoration:none;
+  font-size:0.88rem; font-weight:600; color:var(--text);
+  cursor:pointer;
+}
+.mobile-menu a:hover { background:var(--off-white); }
+
+@media(max-width:768px) {
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .profile-container { grid-template-columns:1fr; }
+}
+
+/* FOOTER */
+footer {
+  background:var(--navy); color:rgba(255,255,255,0.7);
+  text-align:center; padding:2rem;
+  font-size:0.82rem;
+}
+footer strong { color:#fff; }
+
+/* PROGRESS BAR */
+.progress-bar { height:6px; background:var(--border); border-radius:3px; margin:0.5rem 0 1rem; overflow:hidden; }
+.progress-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--accent),var(--cyan)); transition:width 0.5s; }
+
+/* ANIMATE */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.page.active > * { animation:fadeUp 0.4s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#" onclick="showPage('home')">
+    <img id="nav-logo" src="" alt="Zenova Logo">
+    <span>Zenova <em>SAT Prep</em></span>
+  </a>
+  <div class="nav-links">
+    <a onclick="showPage('home')" class="active" id="nav-home">Home</a>
+    <a onclick="showPage('profile')" id="nav-profile">Profile</a>
+    <a onclick="showPage('formulas')" id="nav-formulas">Formulas</a>
+    <a onclick="showPage('timetable')" id="nav-timetable">Timetable</a>
+    <a onclick="showPage('countdown')" id="nav-countdown">Countdown</a>
+    <a onclick="showPage('strategy')" id="nav-strategy">Strategy</a>
+    <a onclick="showPage('blog')" id="nav-blog">Blog</a>
+    <a onclick="showPage('register')" class="nav-register" id="nav-register">Register →</a>
+  </div>
+  <div class="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');toggleMobile()">🏠 Home</a>
+  <a onclick="showPage('profile');toggleMobile()">👤 Profile</a>
+  <a onclick="showPage('formulas');toggleMobile()">📐 Formulas</a>
+  <a onclick="showPage('timetable');toggleMobile()">📅 Timetable</a>
+  <a onclick="showPage('countdown');toggleMobile()">⏱ Countdown</a>
+  <a onclick="showPage('strategy');toggleMobile()">🎯 Strategy</a>
+  <a onclick="showPage('blog');toggleMobile()">📝 Blog</a>
+  <a onclick="showPage('register');toggleMobile()">Register →</a>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-stars"></div>
+    <img class="hero-logo" id="hero-logo" src="" alt="Zenova">
+    <h1>Your Path to a<br><span>Perfect SAT Score</span><br>Starts Here</h1>
+    <p class="hero-sub">Master SAT Mathematics with expert strategies, comprehensive formulas, and a personalized study plan designed for success.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="showPage('register')">Get Started Free</button>
+      <button class="btn-outline" onclick="showPage('formulas')">Explore Formulas</button>
+    </div>
+  </div>
+
+  <!-- MOTIVATION -->
+  <div class="motivation-section">
+    <h2 class="section-title">Daily Motivation</h2>
+    <div class="quotes-grid">
+      <div class="quote-card">
+        <p>"The secret of getting ahead is getting started. Every formula you master today is one less obstacle on exam day."</p>
+        <cite>— Zenova SAT Team</cite>
+      </div>
+      <div class="quote-card">
+        <p>"Success is not final, failure is not fatal: It is the courage to continue that counts. Keep studying, keep pushing."</p>
+        <cite>— Winston Churchill</cite>
+      </div>
+      <div class="quote-card">
+        <p>"You don't have to be great to start, but you have to start to be great. One practice problem a day changes everything."</p>
+        <cite>— Zig Ziglar</cite>
+      </div>
+      <div class="quote-card">
+        <p>"Your SAT score does not define you — but the discipline you build while preparing for it will shape your entire future."</p>
+        <cite>— Zenova SAT Team</cite>
+      </div>
+      <div class="quote-card">
+        <p>"Every expert was once a beginner. Every math concept that seems impossible today will become second nature with practice."</p>
+        <cite>— Zenova SAT Team</cite>
+      </div>
+      <div class="quote-card">
+        <p>"Believe you can and you're halfway there. The other half is consistent practice and the right strategy."</p>
+        <cite>— Theodore Roosevelt</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="announcement-section">
+    <div class="announce-card">
+      <div class="coming-soon-badge">🔥 Coming May 2026</div>
+      <h2>Zenova SAT Prep — Desmos Integration</h2>
+      <p>We're bringing the power of Desmos directly into our platform! Interactive graphing, visual problem-solving, and dynamic math tools — all in one place.</p>
+      <div class="countdown-display">
+        <div class="countdown-unit">
+          <span class="countdown-num" id="des-days">00</span>
+          <div class="countdown-label">Days</div>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="des-hours">00</span>
+          <div class="countdown-label">Hours</div>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="des-mins">00</span>
+          <div class="countdown-label">Mins</div>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="des-secs">00</span>
+          <div class="countdown-label">Secs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features-section">
+    <h2 class="section-title">Everything You Need to Succeed</h2>
+    <div class="features-grid">
+      <div class="feature-card" onclick="showPage('formulas')">
+        <div class="feature-icon">📐</div>
+        <h3>Complete Formula Library</h3>
+        <p>Every SAT Math formula organized by topic — Algebra, Geometry, Statistics & more.</p>
+      </div>
+      <div class="feature-card" onclick="showPage('timetable')">
+        <div class="feature-icon">📅</div>
+        <h3>Smart Timetable Builder</h3>
+        <p>Create your personalized study schedule and export it as a professional PDF.</p>
+      </div>
+      <div class="feature-card" onclick="showPage('countdown')">
+        <div class="feature-icon">⏱️</div>
+        <h3>Exam Countdown</h3>
+        <p>Set your exam date and track every day, hour, and minute until test day.</p>
+      </div>
+      <div class="feature-card" onclick="showPage('strategy')">
+        <div class="feature-icon">🎯</div>
+        <h3>Winning Strategies</h3>
+        <p>Expert-curated strategies to maximize your SAT Math score on exam day.</p>
+      </div>
+      <div class="feature-card" onclick="showPage('register')">
+        <div class="feature-icon">🚀</div>
+        <h3>Free Registration</h3>
+        <p>Sign up to join thousands of students on their path to SAT success.</p>
+      </div>
+      <div class="feature-card" onclick="showPage('blog')">
+        <div class="feature-icon">🌐</div>
+        <h3>Zenova Ecosystem</h3>
+        <p>Explore all Zenova brands — Study, Media, and more resources for you.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Zenova SAT Prep</strong> &mdash; Empowering students to achieve their best SAT scores.<br>
+    &copy; 2025 Zenova. All rights reserved.
+  </footer>
+</div>
+
+<!-- ===== PROFILE PAGE ===== -->
+<div class="page" id="page-profile">
+  <div class="page-header">
+    <h1>My Profile</h1>
+    <p>Track your progress and manage your SAT preparation journey</p>
+  </div>
+  <div class="section-container">
+    <div class="profile-container">
+      <div class="profile-sidebar">
+        <div class="profile-avatar">👤</div>
+        <h2 id="prof-name-display">Your Name</h2>
+        <p id="prof-email-display">your@email.com</p>
+        <div class="profile-stats">
+          <div class="stat-box">
+            <div class="num" id="stat-target">1600</div>
+            <div class="lbl">Target Score</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="stat-weeks">12</div>
+            <div class="lbl">Weeks Left</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="stat-study">2h</div>
+            <div class="lbl">Daily Study</div>
+          </div>
+          <div class="stat-box">
+            <div class="num">100%</div>
+            <div class="lbl">Committed</div>
+          </div>
+        </div>
+      </div>
+      <div class="profile-main">
+        <div class="profile-section">
+          <h3>Personal Information</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="prof-name" placeholder="Enter your name" oninput="updateProfile()">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="prof-email" placeholder="your@email.com" oninput="updateProfile()">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Target SAT Score</label>
+              <input type="number" id="prof-target" value="1600" min="400" max="1600" oninput="updateProfile()">
+            </div>
+            <div class="form-group">
+              <label>Current Score (if known)</label>
+              <input type="number" id="prof-current" placeholder="e.g. 1200">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Daily Study Hours</label>
+              <select id="prof-hours" onchange="updateProfile()">
+                <option>1h</option><option selected>2h</option><option>3h</option><option>4h</option><option>5h+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Exam Date</label>
+              <input type="date" id="prof-exam-date" oninput="updateProfile()">
+            </div>
+          </div>
+          <button class="btn-primary" onclick="saveProfile()" style="margin-top:0.5rem">Save Profile</button>
+        </div>
+        <div class="profile-section">
+          <h3>SAT Math Topic Confidence</h3>
+          <div id="topic-bars"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FORMULAS PAGE ===== -->
+<div class="page" id="page-formulas">
+  <div class="page-header">
+    <h1>SAT Math Formula Library</h1>
+    <p>Complete reference for every topic tested on the SAT</p>
+  </div>
+  <div class="section-container">
+    <div class="formula-tabs" id="formula-tabs"></div>
+    <div id="formula-contents"></div>
+  </div>
+</div>
+
+<!-- ===== TIMETABLE PAGE ===== -->
+<div class="page" id="page-timetable">
+  <div class="page-header">
+    <h1>Study Timetable Builder</h1>
+    <p>Create your personalized SAT prep schedule and export it as a PDF</p>
+  </div>
+  <div class="section-container">
+    <div class="timetable-builder">
+      <h3 style="color:var(--navy);margin-bottom:1.5rem;font-family:'DM Serif Display',serif;font-size:1.3rem;">Add Study Session</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Day</label>
+          <select id="tt-day">
+            <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+            <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Start Time</label>
+          <input type="time" id="tt-start" value="09:00">
+        </div>
+        <div class="form-group">
+          <label>End Time</label>
+          <input type="time" id="tt-end" value="11:00">
+        </div>
+        <div class="form-group">
+          <label>Topic / Subject</label>
+          <select id="tt-topic">
+            <option>Algebra</option><option>Linear Equations</option><option>Systems of Equations</option>
+            <option>Quadratics</option><option>Functions</option><option>Geometry</option>
+            <option>Trigonometry</option><option>Statistics</option><option>Probability</option>
+            <option>Data Analysis</option><option>Practice Tests</option><option>Review</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Notes (optional)</label>
+          <input type="text" id="tt-notes" placeholder="e.g. Focus on quadratic formula">
+        </div>
+      </div>
+      <button class="btn-primary" onclick="addSlot()">+ Add Session</button>
+    </div>
+
+    <div class="timetable-slots" id="tt-slots" style="margin-top:2rem;">
+      <h3 style="color:var(--navy);margin-bottom:1rem;font-family:'DM Serif Display',serif;font-size:1.3rem;">Your Schedule</h3>
+      <div id="slots-list">
+        <p style="color:var(--muted);text-align:center;padding:2rem;">No sessions yet. Add your first study session above!</p>
+      </div>
+      <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="exportTimetablePDF()">📄 Export as PDF</button>
+        <button style="padding:12px 24px;border-radius:25px;border:2px solid var(--border);background:#fff;color:var(--text);font-weight:600;cursor:pointer;" onclick="clearSlots()">🗑 Clear All</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COUNTDOWN PAGE ===== -->
+<div class="page" id="page-countdown">
+  <div class="page-header">
+    <h1>Exam Countdown</h1>
+    <p>Set your SAT exam date and track every moment</p>
+  </div>
+  <div class="section-container">
+    <div class="exam-setup">
+      <h3 style="color:var(--navy);margin-bottom:1.5rem;font-weight:700;">Set Your Exam</h3>
+      <div class="form-group" style="margin-bottom:1rem;">
+        <label>Exam Name</label>
+        <input type="text" id="exam-name-input" placeholder="e.g. SAT Spring 2025" value="SAT Exam">
+      </div>
+      <div class="form-group" style="margin-bottom:1rem;">
+        <label>Exam Date</label>
+        <input type="date" id="exam-date-input">
+      </div>
+      <button class="btn-primary" onclick="startCountdown()" style="width:100%">Start Countdown ⏱</button>
+    </div>
+
+    <div class="exam-countdown-display" id="exam-display" style="display:none;">
+      <h2>Counting Down To</h2>
+      <div class="exam-name-display" id="exam-name-show"></div>
+      <div class="exam-units">
+        <div class="countdown-unit">
+          <span class="countdown-num" id="ex-days">00</span>
+          <div class="countdown-label">Days</div>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="ex-hours">00</span>
+          <div class="countdown-label">Hours</div>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="ex-mins">00</span>
+          <div class="countdown-label">Minutes</div>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="ex-secs">00</span>
+          <div class="countdown-label">Seconds</div>
+        </div>
+      </div>
+      <p style="margin-top:2rem;opacity:0.7;font-size:0.9rem;">Stay consistent. Every day of preparation counts.</p>
+      <button onclick="resetCountdown()" style="margin-top:1.5rem;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);color:#fff;padding:10px 24px;border-radius:20px;cursor:pointer;font-weight:600;">Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STRATEGY PAGE ===== -->
+<div class="page" id="page-strategy">
+  <div class="page-header">
+    <h1>SAT Math Winning Strategies</h1>
+    <p>Expert-curated techniques to maximize your score on test day</p>
+  </div>
+  <div class="section-container">
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <div class="strategy-num">1</div>
+        <h3>Master the Calculator Section First</h3>
+        <p>The calculator section (Module 2) allows Desmos. Practice extensively with Desmos graphing tool before exam day. Use it to verify answers, graph functions, and solve complex equations quickly.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-num">2</div>
+        <h3>Learn to Plug In Numbers</h3>
+        <p>When you see abstract algebraic questions with variables, substitute simple numbers (1, 2, 0, -1) for variables. This converts abstract problems into arithmetic, saving time and reducing errors.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-num">3</div>
+        <h3>Work Backwards from Answer Choices</h3>
+        <p>For multiple-choice questions, start with answer choice (B) or (C) and substitute back into the problem. If it works, that's your answer. If not, you know which direction to go next.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-num">4</div>
+        <h3>Identify Question Types Instantly</h3>
+        <p>Practice until you can identify within 5 seconds whether a question is: linear equation, quadratic, system, geometry, statistics, or function. Each type has a specific attack strategy.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-num">5</div>
+        <h3>Use the Process of Elimination</h3>
+        <p>Never leave an answer blank. Even if you can't solve the problem, eliminate obviously wrong answers. On the digital SAT, there is no penalty for wrong answers — always guess if unsure.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-num">6</div>
+        <h3>Time Management: 1.5 Minutes Per Question</h3>
+        <p>The SAT Math module gives approximately 1.5 minutes per question. If you're stuck after 1 minute, mark it, move on, and return later. Never let one question steal time from others.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-num">7</div>
+        <h3>Know Your Formulas Cold</h3>
+        <p>The reference sheet provided has only basic formulas. Memorize: quadratic formula, vertex form, linear equations, distance formula, slope formula, and common Pythagorean triples (3-4-5, 5-12-13, 8-15-17).</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-num">8</div>
+        <h3>Check Units and Labels</h3>
+        <p>Word problems often have unit traps. Always check: Is the answer in feet or meters? Hours or minutes? Dollars or cents? Many students solve correctly but get the final answer wrong due to unit errors.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-num">9</div>
+        <h3>Practice with Official SAT Tests</h3>
+        <p>Use official College Board practice tests only. The question style, difficulty level, and pacing on official tests is very different from third-party materials. Aim to complete at least 4-6 full practice tests.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-num">10</div>
+        <h3>Build an Error Log</h3>
+        <p>After every practice session, write down every question you got wrong and WHY. Categorize errors as: concept gaps, careless mistakes, or time pressure. This reveals your actual weak areas.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-num">11</div>
+        <h3>Focus on High-Frequency Topics</h3>
+        <p>The SAT Math heavily tests: linear equations/systems (30%), problem solving & data analysis (29%), passport to advanced math (28%), and additional topics (13%). Weight your study time accordingly.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-num">12</div>
+        <h3>Read the Last Sentence First</h3>
+        <p>In word problems, read the final sentence (the question itself) before reading the full problem. This tells you exactly what to look for, making you a more targeted and efficient reader.</p>
+      </div>
+    </div>
+
+    <!-- BONUS TIP -->
+    <div style="background:linear-gradient(135deg,var(--navy),var(--blue));border-radius:20px;padding:2.5rem;margin-top:2rem;color:#fff;text-align:center;">
+      <div style="font-size:2rem;margin-bottom:1rem;">💡</div>
+      <h2 style="font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:1rem;">The Golden Rule</h2>
+      <p style="max-width:600px;margin:0 auto;opacity:0.9;line-height:1.8;">
+        Consistency beats intensity. 45 minutes of focused SAT prep every day for 3 months will outperform 8-hour cramming sessions the week before. Build your study habit, trust your preparation, and show up confident on exam day.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BLOG PAGE ===== -->
+<div class="page" id="page-blog">
+  <div class="page-header">
+    <h1>Zenova Ecosystem</h1>
+    <p>Explore all our brands and resources built to empower students</p>
+  </div>
+  <div class="section-container">
+    <div class="brands-grid">
+      <!-- Zenova Main -->
+      <div class="brand-card">
+        <div class="brand-header" style="background:linear-gradient(135deg,#0a1628,#1a4080);">
+          <span style="font-size:2rem;">🌐</span>
+        </div>
+        <div class="brand-body">
+          <h3>Zenova <span class="brand-soon" style="background:var(--accent);color:#fff;">LIVE</span></h3>
+          <p>The official Zenova homepage — your gateway to all things Zenova. Discover our mission, vision, and full suite of educational tools designed for modern students.</p>
+          <a href="https://emmnueljohn.github.io/ZENOVA-COMPANY/" target="_blank" class="brand-link">Visit Zenova →</a>
+        </div>
+      </div>
+
+      <!-- Zenova Study -->
+      <div class="brand-card">
+        <div class="brand-header" style="background:linear-gradient(135deg,#0d3b6e,#1a6ecf);">
+          <span style="font-size:2rem;">📚</span>
+        </div>
+        <div class="brand-body">
+          <h3>Zenova Study <span class="brand-soon" style="background:#27ae60;color:#fff;">LIVE</span></h3>
+          <p>Your ultimate study companion. Zenova Study provides structured learning resources, notes, and tools to help students excel across all subjects and standardized tests.</p>
+          <a href="https://emmnueljohn.github.io/Zenova-Study/" target="_blank" class="brand-link">Visit Zenova Study →</a>
+        </div>
+      </div>
+
+      <!-- Zenova Media -->
+      <div class="brand-card">
+        <div class="brand-header" style="background:linear-gradient(135deg,#8b0000,#cc0000);">
+          <span style="font-size:2rem;">▶️</span>
+        </div>
+        <div class="brand-body">
+          <h3>Zenova Media <span class="brand-soon" style="background:#27ae60;color:#fff;">LIVE</span></h3>
+          <p>Educational video content on YouTube. Zenova Media brings learning to life through engaging tutorials, study tips, and exam prep videos for students worldwide.</p>
+          <a href="https://www.youtube.com/channel/UCa_ojEhbLwwsK1JO6_NqRLw" target="_blank" class="brand-link">Watch on YouTube →</a>
+        </div>
+      </div>
+
+      <!-- Zenova SAT Prep -->
+      <div class="brand-card" style="border:2px solid var(--accent);">
+        <div class="brand-header" style="background:linear-gradient(135deg,#0a1628,#1a6ecf);">
+          <span style="font-size:2rem;">🎯</span>
+        </div>
+        <div class="brand-body">
+          <h3>Zenova SAT Prep <span class="brand-soon">YOU ARE HERE</span></h3>
+          <p>The dedicated SAT preparation platform — formulas, strategies, timetables, and countdowns. Everything you need for SAT Math mastery in one place.</p>
+          <a href="#" onclick="showPage('home')" class="brand-link">You're Here! →</a>
+        </div>
+      </div>
+
+      <!-- Zenova SAT Prep Desmos -->
+      <div class="brand-card" style="border:2px dashed var(--accent);">
+        <div class="brand-header" style="background:linear-gradient(135deg,#0a1628 40%,#003366);">
+          <span style="font-size:2rem;">📊</span>
+        </div>
+        <div class="brand-body">
+          <h3>Zenova SAT Prep — Desmos <span class="brand-soon">Coming May 2026</span></h3>
+          <p>Our most ambitious project yet! An interactive, Desmos-powered SAT prep experience with visual math tools, dynamic graphs, and AI-assisted problem solving.</p>
+          <a href="#" onclick="showPage('home')" class="brand-link" style="background:var(--muted);">Coming Soon →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <div style="margin-top:3rem;background:var(--off-white);border-radius:20px;padding:2.5rem;text-align:center;">
+      <h2 style="font-family:'DM Serif Display',serif;color:var(--navy);font-size:1.8rem;margin-bottom:1rem;">The Zenova Mission</h2>
+      <p style="max-width:650px;margin:0 auto;color:var(--muted);line-height:1.8;">
+        Zenova was founded on a simple belief: every student deserves access to world-class educational resources. We're building a complete ecosystem of tools — from study aids to media content — to help students achieve their academic dreams.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGISTER PAGE ===== -->
+<div class="page" id="page-register">
+  <div class="page-header">
+    <h1>Join Zenova SAT Prep</h1>
+    <p>Register for free and start your journey to SAT success</p>
+  </div>
+  <div class="section-container">
+    <div class="register-container">
+      <div class="register-card">
+        <div class="register-header">
+          <img id="reg-logo" src="" alt="Zenova" style="width:70px;height:70px;border-radius:50%;margin-bottom:1rem;border:2px solid rgba(255,255,255,0.3);">
+          <h2>Create Your Account</h2>
+          <p>Join thousands of students preparing for SAT success</p>
+        </div>
+        <div class="register-form">
+          <div id="reg-form-content">
+            <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" onsubmit="handleRegister(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>First Name *</label>
+                  <input type="text" name="first_name" placeholder="Emmanuel" required>
+                </div>
+                <div class="form-group">
+                  <label>Last Name *</label>
+                  <input type="text" name="last_name" placeholder="John" required>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:1rem;">
+                <label>Email Address *</label>
+                <input type="email" name="email" placeholder="your@email.com" required>
+              </div>
+              <div class="form-group" style="margin-bottom:1rem;">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" placeholder="+234 xxx xxxx xxxx">
+              </div>
+              <div class="form-row" style="margin-bottom:1rem;">
+                <div class="form-group">
+                  <label>Current SAT Score</label>
+                  <input type="number" name="current_score" placeholder="e.g. 1150" min="400" max="1600">
+                </div>
+                <div class="form-group">
+                  <label>Target SAT Score *</label>
+                  <input type="number" name="target_score" placeholder="e.g. 1550" min="400" max="1600" required>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:1rem;">
+                <label>Planned Exam Date *</label>
+                <input type="date" name="exam_date" required>
+              </div>
+              <div class="form-group" style="margin-bottom:1rem;">
+                <label>How did you hear about us?</label>
+                <select name="referral">
+                  <option value="">Select...</option>
+                  <option>YouTube (Zenova Media)</option>
+                  <option>Zenova Study</option>
+                  <option>Zenova Website</option>
+                  <option>Friend / Classmate</option>
+                  <option>Social Media</option>
+                  <option>Google Search</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:1.5rem;">
+                <label>Message (optional)</label>
+                <textarea name="message" rows="3" placeholder="Tell us a bit about your SAT goals..." style="resize:vertical;"></textarea>
+              </div>
+              <input type="hidden" name="_subject" value="New Zenova SAT Prep Registration!">
+              <button type="submit" class="btn-primary" style="width:100%;padding:16px;font-size:1rem;">
+                🚀 Complete Registration
+              </button>
+            </form>
+          </div>
+          <div class="success-msg" id="reg-success">
+            <div class="check">✅</div>
+            <h3>You're In!</h3>
+            <p>Welcome to Zenova SAT Prep! We've received your registration and will be in touch soon. Start exploring our Formula Library and Strategies right away!</p>
+            <button class="btn-primary" onclick="showPage('formulas')" style="margin-top:1rem;">Explore Formulas →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// LOGO DATA
+const LOGO_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABgADASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAECAwgEBQcGCf/EAGQQAQABAwMBBAUGBwsGCgUJCQABAgMEBQYRBxIhMUEIE1FhcSIyUoGR0RQVQmJyocEJFhgjM0OCkpOisRckVmOElDQ1NkVGc4OywtIlU5XT8Dc4RFRVhaOztFdkZnR1dqTh4v/EABwBAQADAQEBAQEAAAAAAAAAAAABAgMEBQYHCP/EAD8RAQACAgEBBQQHBgUDBAMAAAABAgMRBAUSITFBUQYTYaEUIjJxgZHRFUJSweHwByMzorEWQ5JUYoLiwtLx/9oADAMBAAIRAxEAPwDcoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/Z";
+
+// =================== NAVIGATION ===================
+const pages = ['home','profile','formulas','timetable','countdown','strategy','blog','register'];
+
+function showPage(name) {
+  pages.forEach(p => {
+    document.getElementById('page-'+p).classList.remove('active');
+    const navEl = document.getElementById('nav-'+p);
+    if(navEl) navEl.classList.remove('active');
+  });
+  document.getElementById('page-'+name).classList.add('active');
+  const navEl = document.getElementById('nav-'+name);
+  if(navEl) navEl.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// =================== LOGO ===================
+function setLogos() {
+  const els = document.querySelectorAll('[id$="-logo"],[id="reg-logo"]');
+  els.forEach(el => { if(el.tagName==='IMG') el.src = LOGO_SRC; });
+  document.getElementById('nav-logo').src = LOGO_SRC;
+  document.getElementById('hero-logo').src = LOGO_SRC;
+  document.getElementById('reg-logo').src = LOGO_SRC;
+}
+
+// =================== DESMOS COUNTDOWN ===================
+function updateDesmosCountdown() {
+  const target = new Date('2026-05-01T00:00:00');
+  const now = new Date();
+  const diff = target - now;
+  if(diff <= 0) { return; }
+  const days = Math.floor(diff/(1000*60*60*24));
+  const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const mins = Math.floor((diff%(1000*60*60))/(1000*60));
+  const secs = Math.floor((diff%(1000*60))/1000);
+  document.getElementById('des-days').textContent = String(days).padStart(2,'0');
+  document.getElementById('des-hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('des-mins').textContent = String(mins).padStart(2,'0');
+  document.getElementById('des-secs').textContent = String(secs).padStart(2,'0');
+}
+setInterval(updateDesmosCountdown, 1000);
+updateDesmosCountdown();
+
+// =================== EXAM COUNTDOWN ===================
+let examInterval = null;
+
+function startCountdown() {
+  const dateVal = document.getElementById('exam-date-input').value;
+  const name = document.getElementById('exam-name-input').value || 'SAT Exam';
+  if(!dateVal) { alert('Please select your exam date!'); return; }
+  const target = new Date(dateVal + 'T08:00:00');
+  document.getElementById('exam-name-show').textContent = name;
+  document.getElementById('exam-display').style.display = 'block';
+  document.querySelector('.exam-setup').style.display = 'none';
+  if(examInterval) clearInterval(examInterval);
+  function tick() {
+    const now = new Date();
+    const diff = target - now;
+    if(diff <= 0) {
+      document.getElementById('ex-days').textContent = '00';
+      document.getElementById('ex-hours').textContent = '00';
+      document.getElementById('ex-mins').textContent = '00';
+      document.getElementById('ex-secs').textContent = '00';
+      clearInterval(examInterval);
+      return;
+    }
+    document.getElementById('ex-days').textContent = String(Math.floor(diff/(1000*60*60*24))).padStart(2,'0');
+    document.getElementById('ex-hours').textContent = String(Math.floor((diff%(1000*60*60*24))/(1000*60*60))).padStart(2,'0');
+    document.getElementById('ex-mins').textContent = String(Math.floor((diff%(1000*60*60))/(1000*60))).padStart(2,'0');
+    document.getElementById('ex-secs').textContent = String(Math.floor((diff%(1000*60))/1000)).padStart(2,'0');
+  }
+  tick();
+  examInterval = setInterval(tick, 1000);
+  localStorage.setItem('zenova_exam', JSON.stringify({date:dateVal, name}));
+}
+
+function resetCountdown() {
+  document.getElementById('exam-display').style.display = 'none';
+  document.querySelector('.exam-setup').style.display = 'block';
+  if(examInterval) clearInterval(examInterval);
+  localStorage.removeItem('zenova_exam');
+}
+
+// =================== PROFILE ===================
+const topics = ['Algebra','Linear Equations','Quadratics','Functions','Geometry','Trigonometry','Statistics','Data Analysis'];
+
+function buildTopicBars() {
+  const container = document.getElementById('topic-bars');
+  const saved = JSON.parse(localStorage.getItem('zenova_topics') || '{}');
+  container.innerHTML = topics.map(t => {
+    const val = saved[t] || 30;
+    return `<div style="margin-bottom:1.2rem;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span style="font-size:0.85rem;font-weight:600;color:var(--navy);">${t}</span>
+        <span style="font-size:0.82rem;color:var(--accent);font-weight:700;" id="tval-${t}">${val}%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width:${val}%" id="tbar-${t}"></div>
+      </div>
+      <input type="range" min="0" max="100" value="${val}" style="width:100%;margin-top:4px;accent-color:var(--accent);"
+        oninput="updateTopicBar('${t}',this.value)">
+    </div>`;
+  }).join('');
+}
+
+function updateTopicBar(topic, val) {
+  document.getElementById('tval-'+topic).textContent = val+'%';
+  document.getElementById('tbar-'+topic).style.width = val+'%';
+  const saved = JSON.parse(localStorage.getItem('zenova_topics') || '{}');
+  saved[topic] = val;
+  localStorage.setItem('zenova_topics', JSON.stringify(saved));
+}
+
+function updateProfile() {
+  const name = document.getElementById('prof-name').value || 'Your Name';
+  const email = document.getElementById('prof-email').value || 'your@email.com';
+  const target = document.getElementById('prof-target').value || '1600';
+  const hours = document.getElementById('prof-hours').value || '2h';
+  document.getElementById('prof-name-display').textContent = name;
+  document.getElementById('prof-email-display').textContent = email;
+  document.getElementById('stat-target').textContent = target;
+  document.getElementById('stat-study').textContent = hours;
+  const examDate = document.getElementById('prof-exam-date').value;
+  if(examDate) {
+    const weeks = Math.max(0, Math.round((new Date(examDate)-new Date())/(1000*60*60*24*7)));
+    document.getElementById('stat-weeks').textContent = weeks;
+  }
+}
+
+function saveProfile() {
+  const data = {
+    name: document.getElementById('prof-name').value,
+    email: document.getElementById('prof-email').value,
+    target: document.getElementById('prof-target').value,
+    current: document.getElementById('prof-current').value,
+    hours: document.getElementById('prof-hours').value,
+    exam: document.getElementById('prof-exam-date').value
+  };
+  localStorage.setItem('zenova_profile', JSON.stringify(data));
+  alert('✅ Profile saved successfully!');
+}
+
+function loadProfile() {
+  const data = JSON.parse(localStorage.getItem('zenova_profile') || '{}');
+  if(data.name) { document.getElementById('prof-name').value = data.name; }
+  if(data.email) { document.getElementById('prof-email').value = data.email; }
+  if(data.target) { document.getElementById('prof-target').value = data.target; }
+  if(data.current) { document.getElementById('prof-current').value = data.current; }
+  if(data.hours) { document.getElementById('prof-hours').value = data.hours; }
+  if(data.exam) { document.getElementById('prof-exam-date').value = data.exam; }
+  updateProfile();
+}
+
+// =================== FORMULAS ===================
+const formulaData = {
+  'Algebra': [
+    { name:'Slope Formula', eq:'m = (y₂ - y₁) / (x₂ - x₁)', desc:'Calculates the rate of change between two points on a line.' },
+    { name:'Slope-Intercept Form', eq:'y = mx + b', desc:'m = slope, b = y-intercept. Most common form of a linear equation.' },
+    { name:'Point-Slope Form', eq:'y - y₁ = m(x - x₁)', desc:'Use when you know slope m and one point (x₁, y₁).' },
+    { name:'Standard Form', eq:'Ax + By = C', desc:'A, B, C are integers. Useful for finding x and y intercepts quickly.' },
+    { name:'Distance Formula', eq:'d = √[(x₂-x₁)² + (y₂-y₁)²]', desc:'Distance between two points in a coordinate plane.' },
+    { name:'Midpoint Formula', eq:'M = ((x₁+x₂)/2, (y₁+y₂)/2)', desc:'The exact middle point between two coordinates.' },
+  ],
+  'Quadratics': [
+    { name:'Quadratic Formula', eq:'x = (-b ± √(b²-4ac)) / 2a', desc:'Solves any quadratic equation ax² + bx + c = 0.' },
+    { name:'Standard Quadratic Form', eq:'y = ax² + bx + c', desc:'a determines direction/width, b shifts the parabola, c is the y-intercept.' },
+    { name:'Vertex Form', eq:'y = a(x - h)² + k', desc:'(h, k) is the vertex. Easiest form to identify the minimum or maximum.' },
+    { name:'Factored Form', eq:'y = a(x - r₁)(x - r₂)', desc:'r₁ and r₂ are the x-intercepts (roots) of the parabola.' },
+    { name:'Discriminant', eq:'D = b² - 4ac', desc:'D > 0: two real roots. D = 0: one real root. D < 0: no real roots.' },
+    { name:'Sum & Product of Roots', eq:'Sum = -b/a | Product = c/a', desc:'For ax² + bx + c = 0, useful for Vieta\'s formulas shortcuts.' },
+  ],
+  'Functions': [
+    { name:'Function Notation', eq:'f(x) = expression', desc:'f(x) means "f of x" — the output when you input x.' },
+    { name:'Composite Functions', eq:'(f∘g)(x) = f(g(x))', desc:'Apply g first, then apply f to the result.' },
+    { name:'Inverse Functions', eq:'f⁻¹(x): swap x and y, solve for y', desc:'The inverse "undoes" the original function. Graphs reflect over y = x.' },
+    { name:'Exponential Growth', eq:'A = P(1 + r)ᵗ', desc:'P = principal, r = rate, t = time. For population, compound growth.' },
+    { name:'Exponential Decay', eq:'A = P(1 - r)ᵗ', desc:'Used for depreciation, radioactive decay, etc.' },
+    { name:'Linear vs Exponential', eq:'Linear: +d each step | Exponential: ×r each step', desc:'Key SAT distinction: identify pattern type from table values.' },
+  ],
+  'Geometry': [
+    { name:'Area of Circle', eq:'A = πr²', desc:'r = radius. SAT always gives this formula but you should know it instantly.' },
+    { name:'Circumference', eq:'C = 2πr = πd', desc:'d = diameter = 2r.' },
+    { name:'Area of Triangle', eq:'A = ½ × base × height', desc:'Height must be perpendicular to the base.' },
+    { name:'Pythagorean Theorem', eq:'a² + b² = c²', desc:'c is always the hypotenuse (longest side, opposite right angle).' },
+    { name:'Special Right Triangle 45-45-90', eq:'sides: x, x, x√2', desc:'Legs are equal; hypotenuse = leg × √2.' },
+    { name:'Special Right Triangle 30-60-90', eq:'sides: x, x√3, 2x', desc:'Short leg = x, long leg = x√3, hypotenuse = 2x.' },
+    { name:'Area of Rectangle', eq:'A = length × width', desc:'Also: A = l × w' },
+    { name:'Volume of Cylinder', eq:'V = πr²h', desc:'r = radius, h = height.' },
+    { name:'Volume of Cone', eq:'V = (1/3)πr²h', desc:'One-third of the cylinder with same base and height.' },
+    { name:'Volume of Sphere', eq:'V = (4/3)πr³', desc:'r = radius of the sphere.' },
+    { name:'Arc Length', eq:'L = (θ/360) × 2πr', desc:'θ = central angle in degrees.' },
+    { name:'Sector Area', eq:'A = (θ/360) × πr²', desc:'Area of a "pie slice" with central angle θ.' },
+  ],
+  'Trigonometry': [
+    { name:'SOH-CAH-TOA', eq:'sin=opp/hyp | cos=adj/hyp | tan=opp/adj', desc:'Fundamental trig ratios for right triangles.' },
+    { name:'Sine Rule', eq:'a/sin(A) = b/sin(B) = c/sin(C)', desc:'Use when you know an angle and its opposite side.' },
+    { name:'Cosine Rule', eq:'c² = a² + b² - 2ab·cos(C)', desc:'Use when you know two sides and the included angle.' },
+    { name:'Complementary Angles', eq:'sin(x) = cos(90° - x)', desc:'Critical SAT shortcut: sin(30°) = cos(60°).' },
+    { name:'Unit Circle Key Values', eq:'sin(30°)=½, sin(45°)=√2/2, sin(60°)=√3/2', desc:'Memorize these for the no-calculator section.' },
+    { name:'Radians ↔ Degrees', eq:'Radians = Degrees × (π/180)', desc:'And: Degrees = Radians × (180/π).' },
+  ],
+  'Statistics': [
+    { name:'Mean', eq:'x̄ = Σx / n', desc:'Sum of all values divided by number of values.' },
+    { name:'Median', eq:'Middle value when sorted', desc:'If even number of values, average the two middle values.' },
+    { name:'Mode', eq:'Most frequently occurring value', desc:'A dataset can have no mode, one mode, or multiple modes.' },
+    { name:'Range', eq:'Range = Max - Min', desc:'Measures spread. Not affected by middle values.' },
+    { name:'Standard Deviation', eq:'σ = √[Σ(x-x̄)²/n]', desc:'Measures how spread out values are from the mean. Higher σ = more spread.' },
+    { name:'Margin of Error', eq:'ME = z × (σ/√n)', desc:'z = confidence level multiplier, n = sample size.' },
+    { name:'Probability', eq:'P(A) = favorable outcomes / total outcomes', desc:'Always between 0 (impossible) and 1 (certain).' },
+    { name:'Compound Probability', eq:'P(A and B) = P(A) × P(B)', desc:'For independent events only.' },
+  ],
+  'Data Analysis': [
+    { name:'Percent Change', eq:'% change = [(new - old) / old] × 100', desc:'Positive = increase, negative = decrease.' },
+    { name:'Percent of Total', eq:'Part/Whole × 100', desc:'Always check what the "whole" refers to in the problem.' },
+    { name:'Unit Rate', eq:'Rate = Quantity / Time (or other unit)', desc:'e.g., miles per hour = miles ÷ hours.' },
+    { name:'Proportion', eq:'a/b = c/d → ad = bc', desc:'Cross-multiply to solve proportions.' },
+    { name:'Simple Interest', eq:'I = PRT', desc:'P = principal, R = rate (decimal), T = time in years.' },
+    { name:'Compound Interest', eq:'A = P(1 + r/n)^(nt)', desc:'n = compoundings per year, t = years.' },
+    { name:'Linear Regression Interpretation', eq:'ŷ = a + bx', desc:'b = slope (change in y per unit x), a = y-intercept (starting value).' },
+  ]
+};
+
+function buildFormulas() {
+  const tabsEl = document.getElementById('formula-tabs');
+  const contentEl = document.getElementById('formula-contents');
+  const topicNames = Object.keys(formulaData);
+  
+  tabsEl.innerHTML = topicNames.map((t,i) => 
+    `<button class="formula-tab ${i===0?'active':''}" onclick="switchFormula('${t}',this)">${t}</button>`
+  ).join('');
+  
+  contentEl.innerHTML = topicNames.map((t,i) => `
+    <div class="formula-content ${i===0?'active':''}" id="fc-${t}">
+      <div class="formula-topic-title">📐 ${t} Formulas</div>
+      <div class="formula-grid">
+        ${formulaData[t].map(f => `
+          <div class="formula-card">
+            <h4>${f.name}</h4>
+            <div class="formula-eq">${f.eq}</div>
+            <p>${f.desc}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function switchFormula(name, btn) {
+  document.querySelectorAll('.formula-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.formula-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('fc-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// =================== TIMETABLE ===================
+let slots = JSON.parse(localStorage.getItem('zenova_slots') || '[]');
+const colors = {
+  'Algebra':'#1a6ecf','Linear Equations':'#0d5aa7','Systems of Equations':'#0a4a8a',
+  'Quadratics':'#1a8f6e','Functions':'#7b2d8b','Geometry':'#c0872a',
+  'Trigonometry':'#2a8b6e','Statistics':'#8b2a4a','Probability':'#4a2a8b',
+  'Data Analysis':'#2a6b8b','Practice Tests':'#c03a3a','Review':'#5a7a3a'
+};
+
+function renderSlots() {
+  const container = document.getElementById('slots-list');
+  if(slots.length === 0) {
+    container.innerHTML = '<p style="color:var(--muted);text-align:center;padding:2rem;">No sessions yet. Add your first study session above!</p>';
+    return;
+  }
+  const order = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const grouped = {};
+  order.forEach(d => { grouped[d] = slots.filter(s => s.day===d); });
+  
+  container.innerHTML = order.map(day => {
+    if(!grouped[day].length) return '';
+    return `<div style="margin-bottom:1.5rem;">
+      <div style="font-weight:800;color:var(--navy);font-size:0.9rem;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:1px;">${day}</div>
+      ${grouped[day].map((s,i) => `
+        <div class="slot-item">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:10px;height:10px;border-radius:50%;background:${colors[s.topic]||'#1a4080'}"></div>
+            <span>${s.topic}</span>
+            ${s.notes ? `<span style="color:var(--muted);font-size:0.78rem;font-weight:400;">— ${s.notes}</span>` : ''}
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <span class="slot-time">${s.start} – ${s.end}</span>
+            <button class="delete-btn" onclick="deleteSlot('${day}','${s.id}')">✕</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
+  }).join('');
+}
+
+function addSlot() {
+  const day = document.getElementById('tt-day').value;
+  const start = document.getElementById('tt-start').value;
+  const end = document.getElementById('tt-end').value;
+  const topic = document.getElementById('tt-topic').value;
+  const notes = document.getElementById('tt-notes').value;
+  if(!start || !end) { alert('Please set start and end times.'); return; }
+  slots.push({ id: Date.now().toString(), day, start, end, topic, notes });
+  localStorage.setItem('zenova_slots', JSON.stringify(slots));
+  document.getElementById('tt-notes').value = '';
+  renderSlots();
+}
+
+function deleteSlot(day, id) {
+  slots = slots.filter(s => !(s.day===day && s.id===id));
+  localStorage.setItem('zenova_slots', JSON.stringify(slots));
+  renderSlots();
+}
+
+function clearSlots() {
+  if(confirm('Clear all sessions?')) {
+    slots = [];
+    localStorage.setItem('zenova_slots', JSON.stringify(slots));
+    renderSlots();
+  }
+}
+
+function exportTimetablePDF() {
+  if(slots.length === 0) { alert('Add some sessions first!'); return; }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  
+  doc.setFillColor(10, 22, 40);
+  doc.rect(0, 0, 210, 35, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(20);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Zenova SAT Prep — Study Timetable', 15, 15);
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'normal');
+  doc.text('Generated on: ' + new Date().toLocaleDateString(), 15, 25);
+  
+  const order = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  let y = 50;
+  
+  order.forEach(day => {
+    const daySessions = slots.filter(s => s.day === day);
+    if(!daySessions.length) return;
+    
+    doc.setFillColor(26, 64, 128);
+    doc.rect(10, y-5, 190, 8, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'bold');
+    doc.text(day.toUpperCase(), 15, y+0.5);
+    y += 10;
+    
+    daySessions.forEach(s => {
+      doc.setTextColor(26, 43, 74);
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'bold');
+      doc.text(`${s.topic}`, 20, y);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(90, 122, 156);
+      doc.text(`${s.start} – ${s.end}`, 120, y);
+      if(s.notes) {
+        y += 6;
+        doc.setFontSize(8);
+        doc.text(`  Note: ${s.notes}`, 20, y);
+      }
+      y += 8;
+    });
+    y += 5;
+    if(y > 270) { doc.addPage(); y = 20; }
+  });
+  
+  doc.setFillColor(10, 22, 40);
+  doc.rect(0, 285, 210, 15, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(8);
+  doc.text('zenova-sat-prep.com  |  Zenova SAT Prep  |  Your Path to a Perfect Score', 15, 293);
+  
+  doc.save('Zenova_SAT_Timetable.pdf');
+}
+
+// =================== REGISTER ===================
+function handleRegister(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
+  
+  // Use mailto as fallback since formspree needs real ID
+  const name = data.get('first_name') + ' ' + data.get('last_name');
+  const email = data.get('email');
+  const target = data.get('target_score');
+  const examDate = data.get('exam_date');
+  
+  const subject = encodeURIComponent('New Zenova SAT Prep Registration - ' + name);
+  const body = encodeURIComponent(
+    `New Student Registration!\n\nName: ${name}\nEmail: ${email}\nTarget Score: ${target}\nExam Date: ${examDate}\nPhone: ${data.get('phone')}\nCurrent Score: ${data.get('current_score')}\nReferral: ${data.get('referral')}\nMessage: ${data.get('message')}`
+  );
+  
+  // Open email client
+  window.location.href = `mailto:zenovaofficial188@gmail.com?subject=${subject}&body=${body}`;
+  
+  // Show success
+  document.getElementById('reg-form-content').style.display = 'none';
+  document.getElementById('reg-success').style.display = 'block';
+}
+
+// =================== INIT ===================
+window.onload = function() {
+  setLogos();
+  buildFormulas();
+  buildTopicBars();
+  renderSlots();
+  loadProfile();
+  
+  // Load saved exam
+  const savedExam = JSON.parse(localStorage.getItem('zenova_exam') || 'null');
+  if(savedExam) {
+    document.getElementById('exam-date-input').value = savedExam.date;
+    document.getElementById('exam-name-input').value = savedExam.name;
+  }
+};
+</script>
+</body>
+</html>
